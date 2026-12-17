@@ -44,7 +44,7 @@ for (const [texte, attendu] of [['À propos', '/a-propos/'], ['Contact', '/conta
   ok(await p.textContent('.compteur [data-compteur]') === '003', 'molette → 003');
   await p.screenshot({ path: out + 't-accueil.png' });
   await p.mouse.click(720, 450); await p.waitForLoadState('load'); await p.waitForTimeout(300);
-  ok(new URL(p.url()).pathname === '/categories/ia/', 'clic carte → ' + new URL(p.url()).pathname);
+  ok(new URL(p.url()).pathname === '/categories/ecommerce/', 'clic carte → ' + new URL(p.url()).pathname);
   await p.waitForTimeout(1500);
   await p.screenshot({ path: out + 't-cat.png' });
   await p.close();

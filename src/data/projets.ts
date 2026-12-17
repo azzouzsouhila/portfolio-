@@ -32,11 +32,11 @@ export interface Projet {
 export const categories = [
   { id: 'menus', titre: 'Menus digitaux', sous: 'Projets clients' },
   { id: 'gestion', titre: 'Logiciel de gestion', sous: 'Projet client' },
-  { id: 'ia', titre: 'Intelligence artificielle', sous: 'Machine learning' },
   { id: 'ecommerce', titre: 'E-commerce', sous: 'Projet client' },
   { id: 'academique', titre: 'Projet de fin d’études', sous: 'Université Oran 1' },
   { id: 'creatif', titre: 'Projet créatif', sous: 'Création' },
   { id: 'web', titre: 'Autre projet web', sous: 'Démo' },
+  { id: 'ia', titre: 'Intelligence artificielle', sous: 'Machine learning' },
 ] as const;
 
 export const projets: Projet[] = [
