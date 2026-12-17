@@ -1,0 +1,276 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import { projets, categories, image } from '../../data/projets';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projets.map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const p = projets.find((x) => x.slug === slug)!;
+const cat = categories.find((c) => c.id === p.categorie)!;
+const ordre = categories.flatMap((c) => projets.filter((x) => x.categorie === c.id));
+const k = ordre.indexOf(p);
+const precedent = ordre[(k - 1 + ordre.length) % ordre.length];
+const suivant = ordre[(k + 1) % ordre.length];
+const statut = p.statut === 'Livré' ? 'Projet client livré' : p.statut;
+const externe = p.lien && p.lien.url.startsWith('http');
+const n2 = (n: number) => String(n).padStart(2, '0');
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.titre,
+  description: p.resume,
+  author: { '@type': 'Person', name: site.nom },
+  dateCreated: p.annee,
+  url: new URL(`/projets/${p.slug}/`, site.url).href,
+  image: new URL(image(p.visuels[0].cle).src, site.url).href,
+};
+---
+<Base titre={p.titre} description={p.resume} page="projet" immersif jsonld={jsonld} image={image(p.visuels[0].cle).src}>
+  <section class="projet" data-projet style={`--marque:${p.couleur}`}>
+    <div class="mur" data-mur data-format={p.format} aria-hidden="true">
+      <div class="plan" data-plan></div>
+      <div class="vignette"></div>
+    </div>
+
+    <a class="mono retour" href={`/categories/${cat.id}/`}><Icone nom="retour" /> {cat.titre}</a>
+    <p class="mono haut-droite">{p.annee} · {statut}</p>
+
+    <div class="titre-bloc">
+      <p class="mono type">{n2(k + 1)} / {n2(ordre.length)} · {p.type}</p>
+      <h1 class:list={{ long: p.titre.length > 18 }}>{p.titre}</h1>
+      <p class="resume">{p.resume}</p>
+    </div>
+
+    <p class="mono aide" aria-hidden="true"><span class="aide-pc">(Glisser pour naviguer · cliquer pour agrandir)</span><span class="aide-tel">(Glisser · toucher pour agrandir)</span></p>
+
+    <div class="actions">
+      {p.lien && (
+        <a class="mono action" href={p.lien.url} target={externe ? '_blank' : undefined} rel={externe ? 'noopener' : undefined}>
+          <span class="long">{p.lien.texte}</span><span class="court">{externe ? 'Voir en ligne' : 'Voir la démo'}</span> <Icone nom="fleche-haut" />
+        </a>
+      )}
+      <button class="mono action action-pleine" type="button" data-infos-ouvrir aria-controls="infos" aria-expanded="false">Infos du projet</button>
+    </div>
+
+    <!-- fiche complète : panneau latéral (lisible sans JavaScript) -->
+    <aside class="panneau" id="infos" data-panneau aria-labelledby="titre-infos">
+      <div class="panneau-tete">
+        <p class="mono" id="titre-infos">Infos du projet</p>
+        <button class="mono fermer" type="button" data-infos-fermer>Fermer <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="panneau-corps">
+        <p class:list={['mono', 'pastille', { livre: p.statut === 'Livré' }]}>{statut}</p>
+        <h2>{p.titre}</h2>
+        <p class="chapo">{p.resume}</p>
+
+        <dl class="fiche">
+          <div><dt class="mono">Client</dt><dd>{p.client}</dd></div>
+          <div><dt class="mono">Rôle</dt><dd>{p.role}</dd></div>
+          <div><dt class="mono">Type</dt><dd>{p.type}</dd></div>
+          <div><dt class="mono">Année</dt><dd>{p.annee}</dd></div>
+        </dl>
+
+        <h3 class="mono">Contexte</h3>
+        {p.contexte.map((t) => <p>{t}</p>)}
+
+        <h3 class="mono">Fonctionnalités</h3>
+        <ol class="fonctions">
+          {p.fonctionnalites.map((f, i) => <li><span class="mono">{n2(i + 1)}</span>{f}</li>)}
+        </ol>
+
+        <h3 class="mono">Technologies</h3>
+        <ul class="pile" role="list">{p.stack.map((s) => <li class="mono">{s}</li>)}</ul>
+
+        <h3 class="mono">Captures ({p.visuels.length})</h3>
+        <ul class="vignettes" role="list" data-sources>
+          {p.visuels.map((v, i) => {
+            const im = image(v.cle);
+            return (
+              <li>
+                <button type="button" class:list={['source', `source-${im.type}`]} data-source={i} data-legende={v.legende} data-grand={im.src} data-type={im.type} data-ratio={im.ratio.toFixed(4)} aria-label={`Agrandir : ${v.legende}`}>
+                  <img src={im.petit} srcset={im.srcset} sizes="(max-width: 700px) 45vw, 200px" width={im.largeur} height={im.hauteur} alt={`${p.titre} — ${v.legende}`} loading="lazy" decoding="async" />
+                </button>
+                <span class="mono legende">{v.legende}</span>
+              </li>
+            );
+          })}
+        </ul>
+        {['superette-pos', 'maliyanet'].includes(p.slug) && <p class="note mono">Captures réalisées avec des données de démonstration.</p>}
+        {p.slug === 'invitation' && <p class="note mono">Démo avec des noms fictifs.</p>}
+
+        {p.lien && (
+          <a class="bouton-plein" href={p.lien.url} target={externe ? '_blank' : undefined} rel={externe ? 'noopener' : undefined}>
+            {p.lien.texte} <Icone nom="fleche-haut" />
+          </a>
+        )}
+
+        <nav class="voisins" aria-label="Autres projets">
+          <a href={`/projets/${precedent.slug}/`}><span class="mono">← Précédent</span><span class="t">{precedent.titre}</span></a>
+          <a href={`/projets/${suivant.slug}/`}><span class="mono">Suivant →</span><span class="t">{suivant.titre}</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- visionneuse plein écran -->
+    <div class="visionneuse" data-visionneuse role="dialog" aria-modal="true" aria-label="Capture agrandie" hidden>
+      <figure>
+        <img data-v-img alt="" />
+        <figcaption><span class="mono" data-v-num></span> <span data-v-legende></span></figcaption>
+      </figure>
+      <button class="mono v-btn v-prec" type="button" data-v-prec aria-label="Capture précédente">←</button>
+      <button class="mono v-btn v-suiv" type="button" data-v-suiv aria-label="Capture suivante">→</button>
+      <button class="mono v-fermer" type="button" data-v-fermer>Fermer <span aria-hidden="true">✕</span></button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .projet { position: fixed; inset: 0; overflow: hidden; }
+  /* fiche ou visionneuse ouverte : la page projet passe au-dessus de l'en-tête */
+  :global(body.infos-ouvertes) .projet, :global(body.visionneuse-ouverte) .projet { z-index: 70; }
+
+  /* ---------- le mur ---------- */
+  .mur { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; perspective: 1100px; perspective-origin: 50% 50%;
+    background: radial-gradient(80% 80% at 50% 50%, color-mix(in srgb, var(--marque) 22%, var(--fond)), var(--fond) 75%); }
+  .mur.glisse { cursor: grabbing; }
+  .plan { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  .plan :global(.tuile) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--marque) 55%, #000);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.9s var(--courbe);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .mur.pret .plan :global(.tuile) { opacity: 1; }
+  .plan :global(.tuile img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none; -webkit-user-drag: none; }
+  .plan :global(.tuile.contient img) { object-fit: contain; object-position: center; padding: 6%; }
+  .plan :global(.tuile.graphique) { background: #fbf7ee; }
+  .plan :global(.tuile.graphique img) { object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
+  .mur[data-format='mobile'] .plan :global(.tuile) { border-radius: 22px; }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--fond) 88%, transparent) 0, transparent 22%, transparent 58%, color-mix(in srgb, var(--fond) 92%, transparent) 88%, var(--fond) 100%),
+      radial-gradient(75% 70% at 50% 50%, transparent 40%, color-mix(in srgb, var(--fond) 80%, transparent) 100%); }
+
+  /* ---------- textes posés sur le mur ---------- */
+  .retour, .haut-droite, .titre-bloc, .aide, .actions { position: absolute; z-index: 3; }
+  .retour { left: var(--marge); top: calc(var(--entete) + 14px); display: inline-flex; gap: 8px; align-items: center; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 6px 10px 6px 8px; margin-left: -8px; background: color-mix(in srgb, var(--fond) 70%, transparent); border-radius: 99px; }
+  .retour :global(svg) { width: 15px; height: 15px; }
+  .retour:hover { color: var(--accent); }
+  .haut-droite { right: var(--marge); top: calc(var(--entete) + 20px); margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .titre-bloc { left: var(--marge); bottom: 30px; max-width: min(560px, 46vw); pointer-events: none; }
+  .titre-bloc .type { margin: 0 0 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--texte); }
+  .titre-bloc h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 96px); line-height: 0.92; letter-spacing: -0.015em;
+    text-shadow: -3px 0 0 rgba(232, 96, 60, 0.55), 3px 0 0 rgba(242, 182, 50, 0.45), 0 10px 40px rgba(0, 0, 0, 0.35); }
+  .titre-bloc h1.long { font-size: clamp(36px, 3.6vw, 60px); }
+  .titre-bloc .resume { margin: 14px 0 0; font-size: 16px; line-height: 1.45; max-width: 430px; text-shadow: 0 2px 18px var(--fond); }
+
+  .aide { left: 50%; bottom: 34px; transform: translateX(-50%); margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; pointer-events: none; }
+  .aide-tel, .action .court { display: none; }
+  .actions { right: var(--marge); bottom: 30px; display: flex; gap: 10px; align-items: center; }
+  .action { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--texte); background: color-mix(in srgb, var(--fond) 60%, transparent); color: var(--texte); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.25s, color 0.25s; }
+  .action :global(svg) { width: 15px; height: 15px; }
+  .action:hover { background: var(--texte); color: var(--fond); }
+  .action-pleine { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+  .action-pleine:hover { background: var(--texte); border-color: var(--texte); }
+
+  /* ---------- panneau d'infos ---------- */
+  .panneau { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(500px, 100vw); display: flex; flex-direction: column; background: var(--fond); color: var(--texte); border-left: 1px solid var(--trait); box-shadow: -40px 0 80px -30px rgba(0, 0, 0, 0.5); transform: translateX(104%); visibility: hidden; transition: transform 0.7s var(--courbe), visibility 0s 0.7s; }
+  :global(body.infos-ouvertes) .panneau { transform: none; visibility: visible; transition: transform 0.7s var(--courbe), visibility 0s; }
+  .panneau-tete { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; border-bottom: 1px solid var(--trait); font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .panneau-tete p { margin: 0; }
+  .fermer { background: none; border: 0; color: var(--texte); font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; cursor: pointer; padding: 8px 0; }
+  .fermer:hover { color: var(--accent); }
+  .panneau-corps { overflow-y: auto; overscroll-behavior: contain; padding: 28px 28px 40px; }
+  .pastille { display: inline-block; margin: 0 0 16px; padding: 4px 10px; border: 1px solid var(--trait); border-radius: 99px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pastille.livre { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+  .panneau h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 0.95; }
+  .chapo { font-size: 18px; line-height: 1.45; margin: 0 0 24px; }
+  .panneau p { color: var(--texte-2); }
+  .panneau .chapo { color: var(--texte); }
+  .fiche { margin: 0 0 30px; border-top: 1px solid var(--trait); }
+  .fiche div { display: grid; grid-template-columns: 90px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--trait); }
+  .fiche dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--doux); padding-top: 3px; }
+  .fiche dd { margin: 0; font-size: 15px; }
+  .panneau h3 { margin: 30px 0 12px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .panneau-corps > p:not(.pastille):not(.chapo):not(.note) { font-size: 15.5px; line-height: 1.6; margin: 0 0 12px; }
+  .fonctions { list-style: none; margin: 0; padding: 0; }
+  .fonctions li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--trait); font-size: 15px; line-height: 1.45; }
+  .fonctions .mono { font-size: 11px; color: var(--doux); padding-top: 3px; }
+  .pile { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pile li { padding: 5px 11px; border: 1px solid var(--trait); border-radius: 99px; font-size: 12px; }
+  .vignettes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; align-items: start; }
+  .source { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-in; background: color-mix(in srgb, var(--marque) 40%, #000); aspect-ratio: 3 / 4; }
+  .source img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.5s var(--courbe); }
+  .source-g { background: #fbf7ee; }
+  .source-g img { object-fit: contain; padding: 6%; }
+  .source:hover img { transform: scale(1.05); }
+  .legende { display: block; margin-top: 6px; font-size: 10.5px; line-height: 1.35; color: var(--doux); }
+  .note { font-size: 11px; color: var(--doux); margin: 12px 0 0; }
+  .bouton-plein { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 30px 0 0; height: 52px; border-radius: 99px; background: var(--accent); color: var(--sur-accent); text-decoration: none; font-weight: 600; }
+  .bouton-plein :global(svg) { width: 18px; height: 18px; }
+  .bouton-plein:hover { background: var(--texte); color: var(--fond); }
+  .voisins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; }
+  .voisins a { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--trait); border-radius: 12px; text-decoration: none; }
+  .voisins a:last-child { text-align: right; }
+  .voisins .mono { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--doux); }
+  .voisins .t { font-family: var(--serif); font-size: 20px; line-height: 1.05; }
+  .voisins a:hover { border-color: var(--texte); }
+
+  /* ---------- visionneuse ---------- */
+  .visionneuse { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 70px 80px 60px; background: color-mix(in srgb, var(--fond) 94%, transparent); backdrop-filter: blur(10px); }
+  .visionneuse[hidden] { display: none; }
+  .visionneuse figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
+  .visionneuse img { max-width: min(100%, 1400px); max-height: calc(100svh - 170px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7); animation: zoom 0.5s var(--courbe); }
+  .visionneuse img.graphique { background: #fbf7ee; padding: 12px; }
+  @keyframes zoom { from { transform: scale(0.94); opacity: 0; } }
+  .visionneuse figcaption { font-size: 15px; text-align: center; }
+  .visionneuse figcaption .mono { font-size: 12px; color: var(--doux); margin-right: 8px; }
+  .v-btn, .v-fermer { position: absolute; background: none; border: 1px solid var(--trait); color: var(--texte); cursor: pointer; border-radius: 99px; }
+  .v-btn { top: 50%; width: 52px; height: 52px; margin-top: -26px; font-size: 18px; }
+  .v-prec { left: 18px; }
+  .v-suiv { right: 18px; }
+  .v-fermer { top: 18px; right: 18px; padding: 10px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .v-btn:hover, .v-fermer:hover { background: var(--texte); color: var(--fond); }
+
+  /* ---------- sans JavaScript : page classique ---------- */
+  :global(html:not(.js)) .projet { position: static; overflow: visible; padding-top: var(--entete); }
+  :global(html:not(.js)) .mur, :global(html:not(.js)) .aide, :global(html:not(.js)) .actions, :global(html:not(.js)) .panneau-tete { display: none; }
+  :global(html:not(.js)) .retour, :global(html:not(.js)) .haut-droite, :global(html:not(.js)) .titre-bloc { position: static; margin: 20px var(--marge); }
+  :global(html:not(.js)) .panneau { position: static; transform: none; visibility: visible; width: auto; max-width: 760px; margin: 0 auto; border: 0; box-shadow: none; }
+
+  @media (max-width: 700px) {
+    .haut-droite { display: none; }
+    .titre-bloc { right: var(--marge); bottom: 92px; max-width: none; }
+    .titre-bloc h1 { font-size: clamp(40px, 12vw, 60px); }
+    .titre-bloc h1.long { font-size: clamp(32px, 9vw, 44px); }
+    .titre-bloc .resume { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .aide, .action .long { display: none; }
+    .action .court { display: inline; }
+    .actions { left: var(--marge); right: var(--marge); bottom: max(22px, env(safe-area-inset-bottom)); }
+    .action { flex: 1; justify-content: center; height: 48px; font-size: 11.5px; padding: 0 10px; }
+    .panneau { width: 100vw; border-left: 0; }
+    .panneau-tete { padding: 18px 20px; }
+    .panneau-corps { padding: 24px 20px 40px; }
+    .panneau h2 { font-size: 38px; }
+    .vignettes { grid-template-columns: repeat(2, 1fr); }
+    .visionneuse { padding: 64px 12px 90px; }
+    .visionneuse img { max-height: calc(100svh - 190px); }
+    .v-btn { top: auto; bottom: 18px; margin: 0; }
+    .v-prec { left: calc(50% - 64px); }
+    .v-suiv { right: calc(50% - 64px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan :global(.tuile), .panneau { transition-duration: 0.01s !important; }
+  }
+</style>

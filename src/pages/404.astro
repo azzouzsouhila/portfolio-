@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+---
+<Base titre="Page introuvable" page="autre">
+  <article class="page">
+    <header class="page-tete">
+      <p class="mono surtitre">Erreur 404</p>
+      <h1 class="geant-page">Page<br />introuvable.</h1>
+    </header>
+    <div class="rangee">
+      <p class="chapo">Cette page n’existe pas ou a changé d’adresse.</p>
+      <div class="boutons"><a class="btn btn-plein" href="/">Revenir à l’accueil <Icone nom="fleche" /></a></div>
+    </div>
+  </article>
+</Base>

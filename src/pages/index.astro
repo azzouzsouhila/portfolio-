@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import { sceneAccueil } from '../data/scenes';
+import { site } from '../data/site';
+const { diapos, liste } = sceneAccueil();
+---
+<Base page="accueil" immersif>
+  <h1 class="sr-only">{site.nom}, {site.metier.toLowerCase()} — projets par catégorie</h1>
+  <Scene diapos={diapos} liste={liste} titreIndex="Catégories" pied="Sélection de projets · 2026" />
+</Base>

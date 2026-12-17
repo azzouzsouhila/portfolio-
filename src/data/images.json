@@ -1,0 +1,511 @@
+{
+ "me-gusta/accueil": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "me-gusta/menu": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "me-gusta/pizzas": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "me-gusta/burgers": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sushi-thai/accueil": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sushi-thai/signatures": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sushi-thai/starters": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sushi-thai/california": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sakura-sushi/accueil": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sakura-sushi/entrees": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sakura-sushi/salades": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "sakura-sushi/sushi": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/accueil": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/gestes": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/composer": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/signatures": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/sauces": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "nova-pasta/fin": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "superette-pos/tableau": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/caisse": {
+  "w": 2160,
+  "h": 1080,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/produits": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/rapports": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/alertes": {
+  "w": 2160,
+  "h": 900,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/clients": {
+  "w": 2160,
+  "h": 900,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "superette-pos/achats": {
+  "w": 2160,
+  "h": 900,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "ninas-lingerie/accueil": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "ninas-lingerie/univers": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "ninas-lingerie/nouveautes": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "ninas-lingerie/bureau": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "ninas-lingerie/bureau-produits": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/connexion": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/agent": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/etudiant": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/bourses": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/rapports": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/factures": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/demande-bourse": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "maliyanet/inscriptions": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "tumeurs-sein/seuil": {
+  "w": 687,
+  "h": 469,
+  "tailles": [
+   687
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/roc": {
+  "w": 690,
+  "h": 590,
+  "tailles": [
+   690
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/comparaison": {
+  "w": 1089,
+  "h": 490,
+  "tailles": [
+   700,
+   1089
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/confusion": {
+  "w": 862,
+  "h": 396,
+  "tailles": [
+   700,
+   862
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/repartition": {
+  "w": 572,
+  "h": 455,
+  "tailles": [
+   572
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/coefficients": {
+  "w": 790,
+  "h": 490,
+  "tailles": [
+   700,
+   790
+  ],
+  "type": "g"
+ },
+ "tumeurs-sein/correlation": {
+  "w": 669,
+  "h": 590,
+  "tailles": [
+   669
+  ],
+  "type": "g"
+ },
+ "invitation/fermee": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "invitation/ouverture": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "invitation/ouverte": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "invitation/date": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "invitation/lieu": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "invitation/monogramme": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "viaticus/accueil": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "viaticus/mobile": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "viaticus/destinations": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "viaticus/offres": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ },
+ "viaticus/recherche": {
+  "w": 1170,
+  "h": 2532,
+  "tailles": [
+   400,
+   780
+  ],
+  "type": "m"
+ },
+ "viaticus/services": {
+  "w": 2160,
+  "h": 1350,
+  "tailles": [
+   960,
+   1800
+  ],
+  "type": "d"
+ }
+}

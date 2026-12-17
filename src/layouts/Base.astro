@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import Icone from '../components/Icone.astro';
+import { site } from '../data/site';
+import { categories, projets } from '../data/projets';
+
+interface Props {
+  titre?: string;
+  description?: string;
+  image?: string;
+  page?: 'accueil' | 'categorie' | 'projet' | 'apropos' | 'contact' | 'autre';
+  immersif?: boolean; // page plein écran, sans pied de page
+  jsonld?: Record<string, unknown>;
+}
+const { titre, description = site.description, image = '/apercu.jpg', page = 'autre', immersif = false, jsonld } = Astro.props;
+const titreComplet = titre ? `${titre} — ${site.nom}` : `${site.nom} — ${site.metier}`;
+const canonique = new URL(Astro.url.pathname, site.url).href;
+const imageAbs = new URL(image, site.url).href;
+const rubrique = ['accueil', 'categorie', 'projet'].includes(page) ? 'projets' : page;
+const cats = categories.filter((c) => projets.some((p) => p.categorie === c.id));
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nom,
+  jobTitle: site.metier,
+  email: `mailto:${site.email}`,
+  url: site.url,
+  address: { '@type': 'PostalAddress', addressCountry: 'DZ' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Oran 1 Ahmed Ben Bella' },
+  sameAs: [site.github, site.linkedin].filter(Boolean),
+  knowsAbout: ['Développement web', 'Django', 'React', 'Next.js', 'Intelligence artificielle'],
+};
+---
+<!doctype html>
+<html lang="fr" data-lumieres="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    <meta name="theme-color" content="#0f2b20" />
+    <meta name="author" content={site.nom} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={page === 'projet' ? 'article' : 'website'} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imageAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // avant l'affichage : thème mémorisé + drapeau JS (évite le flash)
+      (function () {
+        var d = document.documentElement;
+        try { if (localStorage.getItem('lumieres-v2') === 'on') { d.dataset.lumieres = 'on'; } } catch (e) {}
+        d.classList.add('js');
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(personne)} />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body data-page={page} class:list={{ immersif }}>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete">
+      <a class="mono zone marque" href="/" aria-label="Souhila Azzouz — accueil">
+        <span>Souhila Azzouz</span>
+        <span class="doux">{site.metier}</span>
+      </a>
+      <p class="mono zone statut">
+        <span>Disponible partout</span>
+        <span class="doux"><time data-horloge>--:--:--</time></span>
+      </p>
+      <div class="mono zone reglages">
+        <button type="button" class="interrupteur" data-lumieres-bouton aria-pressed="false">
+          Lumières <span data-lumieres-etat>éteintes</span>
+        </button>
+        <a class="doux" href={site.cv} download>CV en PDF ↓</a>
+      </div>
+      <nav class="mono zone liens" aria-label="Navigation principale">
+        <a href="/" aria-current={rubrique === 'projets' ? 'page' : undefined}>Projets</a>
+        <a href="/a-propos/" aria-current={rubrique === 'apropos' ? 'page' : undefined}>À propos</a>
+        <a href="/contact/" aria-current={rubrique === 'contact' ? 'page' : undefined}>Contact</a>
+      </nav>
+      <button class="mono burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+        <span data-burger-texte>Menu</span>
+      </button>
+    </header>
+
+    <div class="menu" id="menu" data-menu inert>
+      <nav aria-label="Menu">
+        <ol class="menu-pages" role="list">
+          <li><a href="/"><span class="mono">01</span>Projets</a></li>
+          <li><a href="/a-propos/"><span class="mono">02</span>À propos</a></li>
+          <li><a href="/contact/"><span class="mono">03</span>Contact</a></li>
+        </ol>
+        <p class="mono menu-sous">Catégories</p>
+        <ul class="menu-cats" role="list">
+          {cats.map((c) => <li><a class="mono" href={`/categories/${c.id}/`}>{c.titre}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu-bas mono">
+        <a href={site.whatsapp} target="_blank" rel="noopener"><Icone nom="whatsapp" /> WhatsApp</a>
+        <a href={`mailto:${site.email}`}><Icone nom="mail" /> E-mail</a>
+        <button type="button" class="interrupteur" data-lumieres-bouton aria-pressed="false">Lumières <span data-lumieres-etat>éteintes</span></button>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    {!immersif && (
+      <footer class="pied mono">
+        <span>© 2026 {site.nom}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp · {site.telephone}</a>
+        <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+        {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      </footer>
+    )}
+
+    <div class="curseur" aria-hidden="true">Voir</div>
+
+    <script>
+      import { demarrer } from '../scripts/site';
+      demarrer();
+    </script>
+  </body>
+</html>

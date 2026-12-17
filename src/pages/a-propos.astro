@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../data/site';
+import { nbLivres } from '../data/projets';
+
+const competences = [
+  { titre: 'Langages', items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'SQL', 'HTML5', 'CSS3', 'Prolog'] },
+  { titre: 'Front-end', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'React Native'] },
+  { titre: 'Back-end', items: ['Django', 'Node.js', 'Express.js', 'Supabase', 'API REST', 'Cloudflare Functions'] },
+  { titre: 'Bases de données', items: ['MySQL', 'SQLite', 'PostgreSQL'] },
+  { titre: 'Logiciel de bureau', items: ['Electron', 'Installeur Windows'] },
+  { titre: 'IA et données', items: ['scikit-learn', 'pandas', 'NumPy', 'Matplotlib', 'Jupyter', 'Classification'] },
+  { titre: 'Déploiement et outils', items: ['Git', 'GitHub', 'Cloudflare Pages', 'Vercel', 'Linux'] },
+  { titre: 'Gestion', items: ['SAP', 'Excel'] },
+];
+const formation = [
+  { date: '2026 — en cours', titre: 'Master Intelligence Artificielle', lieu: 'Université Oran 1 Ahmed Ben Bella' },
+  { date: '2023 — 2026', titre: 'Licence en informatique, systèmes d’information', lieu: 'Université Oran 1 Ahmed Ben Bella', pfe: true },
+  { date: '2023', titre: 'Baccalauréat scientifique, mention Bien', lieu: '' },
+];
+---
+<Base titre="À propos" description="Parcours, formation et compétences de Souhila Leila Azzouz, développeuse full-stack." page="apropos">
+  <article class="page">
+    <header class="page-tete">
+      <p class="mono surtitre">À propos</p>
+      <h1 class="geant-page">Bonjour,<br />je suis Souhila.</h1>
+    </header>
+
+    <section class="rangee intro" aria-label="Présentation">
+      <dl class="mono reperes">
+        <div><dt>Disponibilité</dt><dd>Projets partout, à distance</dd></div>
+        <div><dt>Métier</dt><dd>{site.metier}</dd></div>
+        <div><dt>Études</dt><dd>Master IA, en cours</dd></div>
+        <div><dt>Projets livrés</dt><dd>{String(nbLivres).padStart(2, '0')}</dd></div>
+      </dl>
+      <div class="texte">
+        <p class="chapo">
+          Je suis développeuse full-stack et étudiante en Master Intelligence Artificielle à l’Université Oran 1 Ahmed Ben Bella, après une licence en informatique, option systèmes d’information.
+        </p>
+        <p>
+          Je travaille avec des commerces et des entreprises : je les écoute, je comprends leur métier, puis je conçois, je développe et je mets en ligne l’outil qui leur manque. Restaurants, supérette, boutique en ligne : {nbLivres} de mes projets ont été livrés à leurs clients.
+        </p>
+        <p>
+          Ce qui m’intéresse : les applications utiles aux entreprises, le développement web et l’intelligence artificielle appliquée.
+        </p>
+        <div class="boutons">
+          <a class="btn btn-plein" href={site.cv} download><Icone nom="telecharger" /> Télécharger mon CV</a>
+          <a class="btn" href="/contact/">Me contacter <Icone nom="fleche" /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc" aria-labelledby="t-formation">
+      <h2 id="t-formation" class="mono etiquette-bloc">Formation</h2>
+      <ol class="lignes" role="list">
+        {formation.map((f) => (
+          <li class="ligne">
+            <span class="mono date">{f.date}</span>
+            <span class="principal">{f.titre}</span>
+            <span class="detail">
+              {f.lieu}
+              {f.pfe && <>{' · '}projet de fin d’études : <a href="/projets/maliyanet/">MaliyaNet</a></>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="bloc" aria-labelledby="t-competences">
+      <h2 id="t-competences" class="mono etiquette-bloc">Compétences</h2>
+      <p class="intro-comp">Ce que j’utilise dans mes projets et ce que j’ai appris à l’université : du back-end Django au front-end React, jusqu’au logiciel Windows et au machine learning.</p>
+      <ul class="lignes" role="list">
+        {competences.map((c) => (
+          <li class="ligne comp">
+            <span class="mono date">{c.titre}</span>
+            <span class="items">{c.items.map((i) => <span class="item">{i}</span>)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="bloc deux" aria-label="Langues et loisirs">
+      <div>
+        <h2 class="mono etiquette-bloc">Langues</h2>
+        <ul class="lignes" role="list">
+          <li class="ligne court"><span class="principal">Arabe</span><span class="mono detail">Langue maternelle</span></li>
+          <li class="ligne court"><span class="principal">Français</span><span class="mono detail">Courant</span></li>
+          <li class="ligne court"><span class="principal">Anglais</span><span class="mono detail">Courant</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono etiquette-bloc">En dehors du code</h2>
+        <ul class="lignes" role="list">
+          <li class="ligne court"><span class="principal">Natation</span><Icone nom="etoile" classe="et" /></li>
+          <li class="ligne court"><span class="principal">Musique andalouse</span><Icone nom="etoile" classe="et" /></li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>

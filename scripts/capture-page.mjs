@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const out = 'C:/Users/azzou/AppData/Local/Temp/claude/s/663620986775/scratchpad/v2/';
+import fs from 'fs'; fs.mkdirSync(out, { recursive: true });
+const [, , chemin, nom, mobile, attente = '2500'] = process.argv;
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage(mobile === 'm' ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://localhost:4322/' + (chemin === '.' ? '' : chemin), { waitUntil: 'networkidle' });
+await p.waitForTimeout(Number(attente));
+await p.screenshot({ path: out + nom + '.png', fullPage: process.argv[6] === 'full' });
+const larg = await p.evaluate(() => document.documentElement.scrollWidth);
+console.log(nom, 'erreurs', errs, 'scrollWidth', larg);
+await b.close();

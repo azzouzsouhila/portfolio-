@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../data/site';
+---
+<Base titre="Contact" description="Contacter Souhila Leila Azzouz : e-mail, WhatsApp ou formulaire. Menus digitaux, sites, boutiques en ligne et logiciels de gestion." page="contact">
+  <article class="page">
+    <header class="page-tete">
+      <p class="mono surtitre">Contact · Disponible partout, à distance</p>
+      <h1 class="geant-page">Travaillons<br />ensemble.</h1>
+    </header>
+
+    <div class="rangee contact">
+      <div class="gauche">
+        <p class="chapo">Un menu digital, un site, une boutique, un logiciel de gestion : décrivez-moi votre besoin. Vous pouvez aussi m’écrire directement.</p>
+        <ul class="canaux" role="list">
+          <li>
+            <button class="canal" type="button" data-copier={site.email}>
+              <span class="mono c-nom">E-mail</span>
+              <span class="c-val">{site.email}</span>
+              <span class="mono c-act" data-copier-texte>Copier</span>
+            </button>
+          </li>
+          <li>
+            <a class="canal" href={site.whatsapp} target="_blank" rel="noopener">
+              <span class="mono c-nom">WhatsApp</span>
+              <span class="c-val">{site.telephone}</span>
+              <span class="mono c-act">Écrire <Icone nom="fleche-haut" /></span>
+            </a>
+          </li>
+          <li>
+            <a class="canal" href={`mailto:${site.email}`}>
+              <span class="mono c-nom">Courrier</span>
+              <span class="c-val">Ouvrir ma messagerie</span>
+              <span class="mono c-act">Écrire <Icone nom="fleche-haut" /></span>
+            </a>
+          </li>
+          <li>
+            <a class="canal" href={site.cv} download>
+              <span class="mono c-nom">CV</span>
+              <span class="c-val">Télécharger le PDF</span>
+              <span class="mono c-act">PDF <Icone nom="telecharger" /></span>
+            </a>
+          </li>
+          <li>
+            <a class="canal" href={site.github} target="_blank" rel="noopener">
+              <span class="mono c-nom">GitHub</span>
+              <span class="c-val">azzouzsouhila</span>
+              <span class="mono c-act">Ouvrir <Icone nom="fleche-haut" /></span>
+            </a>
+          </li>
+          {site.linkedin && (
+            <li>
+              <a class="canal" href={site.linkedin} target="_blank" rel="noopener">
+                <span class="mono c-nom">LinkedIn</span>
+                <span class="c-val">Mon profil</span>
+                <span class="mono c-act">Ouvrir <Icone nom="fleche-haut" /></span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <form class="formulaire" data-formulaire aria-labelledby="titre-form">
+        <h2 id="titre-form" class="mono etiquette-bloc">Envoyer un message</h2>
+        <label class="champ"><span class="mono">Votre nom</span><input name="nom" type="text" autocomplete="name" required maxlength="120" /></label>
+        <label class="champ"><span class="mono">Votre e-mail</span><input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
+        <label class="champ"><span class="mono">Type de projet</span>
+          <select name="type">
+            <option>Menu digital</option>
+            <option>Site vitrine</option>
+            <option>Boutique en ligne</option>
+            <option>Logiciel de gestion</option>
+            <option>Opportunité professionnelle</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label class="champ"><span class="mono">Votre message</span><textarea name="message" rows="5" required minlength="10" maxlength="4000"></textarea></label>
+        <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web" type="text" tabindex="-1" autocomplete="off" /></label>
+        <div class="envoi">
+          <button class="btn btn-plein" type="submit">Envoyer <Icone nom="fleche" /></button>
+          <p class="etat" data-etat role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </article>
+</Base>
